@@ -40,7 +40,6 @@ class Solution:
         for i in range (0, len(board)):
             for j in range (0, len(board[0])):
                 if dfs(i, j, 0):
-                    print(visited)
                     return True
         
         return False
