@@ -1,0 +1,44 @@
+# 15. 3Sum
+
+- 플랫폼: LeetCode
+- 난이도: Medium
+- 문제: https://leetcode.com/problems/3sum
+
+## 문제 설명
+
+Given an integer array nums, return all the triplets `[nums[i], nums[j], nums[k]]` such that `i != j`, `i != k`, and `j != k`, and `nums[i] + nums[j] + nums[k] == 0`.
+
+Notice that the solution set must not contain duplicate triplets.
+
+<strong>Example 1:</strong>
+
+```
+Input:nums = [-1, 0, 1, 2, -1, -4]Output: [[-1,-1,2],[-1,0,1]]
+Explanation: 
+nums[0] + nums[1] + nums[2] = (-1) + 0 + 1 = 0.
+nums[1] + nums[2] + nums[4] = 0 + 1 + (-1) = 0.
+nums[0] + nums[3] + nums[4] = (-1) + 2 + (-1) = 0.
+The distinct triplets are [-1,0,1] and [-1,-1,2].
+Notice that the order of the output and the order of the triplets does not matter.
+```
+
+<strong>Example 2:</strong>
+
+```
+Input:nums = [0, 1, 1]Output: []
+Explanation: The only possible triplet does not sum up to 0.
+```
+
+<strong>Example 3:</strong>
+
+```
+Input:nums = [0, 0, 0]Output: [[0,0,0]]
+Explanation: The only possible triplet sums up to 0.
+```
+
+<strong>Constraints:</strong>
+
+- `3 <= nums.length <= 3000`
+- `-105 <= nums[i] <= 105`
+
+출처: LeetCode, https://leetcode.com/problems/3sum
