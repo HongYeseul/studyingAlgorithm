@@ -4,7 +4,6 @@
 #         self.val = x
 #         self.left = None
 #         self.right = None
-import copy
 
 class Solution:
     def lowestCommonAncestor(self, root: 'TreeNode', p: 'TreeNode', q: 'TreeNode') -> 'TreeNode':
@@ -28,11 +27,11 @@ class Solution:
             visited.pop()
 
         dfs(root, p.val)
-        a = copy.deepcopy(visited)
+        a = visited.copy()
 
         visited = []
         dfs(root, q.val)
-        b = copy.deepcopy(visited)
+        b = visited.copy()
 
         l = min(len(a), len(b)) -1
         for i in range(l, -1, -1):
