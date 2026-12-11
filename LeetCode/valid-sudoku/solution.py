@@ -45,7 +45,6 @@ class Solution:
                 # 해당 칸이 속한 3x3 작은 정사각형 안에 다른 해당 수가 존재하는지
                 c = square_check(row, col, target)
 
-                print(target, row, col, a, b, c)
                 if not (a and b and c):
                     return False
         
