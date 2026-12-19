@@ -8,9 +8,6 @@ class Solution:
         # 대각선 반전
         for i in range(0, length):
             for j in range(0, i):
-                if i == j:
-                    continue
-                
                 # 자리 반전
                 temp = matrix[i][j]
                 matrix[i][j] = matrix[j][i]
