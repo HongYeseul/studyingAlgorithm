@@ -17,8 +17,7 @@ Given `edges` and the integers `n`, `source`, and `destination`, return `true` <
 ![](https://assets.leetcode.com/uploads/2021/08/14/validpath-ex1.png)
 
 ```
-Input: n = 3, edges = [[0,1],[1,2],[2,0]], source = 0, destination = 2
-Output: true
+Input:n = 3edges = [[0, 1], [1, 2], [2, 0]]source = 0destination = 2Output: true
 Explanation: There are two paths from vertex 0 to vertex 2:
 - 0 → 1 → 2
 - 0 → 2
@@ -29,8 +28,7 @@ Explanation: There are two paths from vertex 0 to vertex 2:
 ![](https://assets.leetcode.com/uploads/2021/08/14/validpath-ex2.png)
 
 ```
-Input: n = 6, edges = [[0,1],[0,2],[3,5],[5,4],[4,3]], source = 0, destination = 5
-Output: false
+Input:n = 6edges = [[0, 1], [0, 2], [3, 5], [5, 4], [4, 3]]source = 0destination = 5Output: false
 Explanation: There is no path from vertex 0 to vertex 5.
 ```
 

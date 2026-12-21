@@ -2,29 +2,26 @@ from collections import deque
 
 class Solution:
     def validPath(self, n: int, edges: list[list[int]], source: int, destination: int) -> bool:
-        
-        graph = [[] for _ in range(n)]
-        for x, y in edges:
-            graph[x].append(y)
-            graph[y].append(x)
+        visited = [False] * (n)
+        q = deque()
+        # 선 만들기
+        e = [[i] for i in range(n)]
+        for i in range(0, len(edges)):
+            x, y = edges[i]
+            e[x].append(y)
+            e[y].append(x)
 
-        visited = [False] * n
-
-        # 처음 노드 방문 처리
-        q = deque([source])
-
-        # q가 존재할 때까지
+        q.append(source)
         while q:
-            this = q.popleft()
+            node = q.popleft()
 
-            if this == destination:
-                return True
-            
-            # 다음 노드
-            for x in graph[this]:
-
-                if not visited[x]:
-                    q.append(x)
-                    visited[x] = True
+            for x in e[node]:
+                # 방문 대상 노드라면 return
+                if x == destination:
+                    return True
+                if visited[x]:
+                    continue
+                visited[x] = True
+                q.append(x)
 
         return False
