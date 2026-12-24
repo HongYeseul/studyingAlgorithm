@@ -1,16 +1,28 @@
 class Solution:
     def jump(self, nums: list[int]) -> int:
-        cnt = 0
-        end = 0
         farthest = 0
+        start = 0
+        result = 0
 
-        for idx in range(len(nums) -1):
-            # 한 번 더 점프했을 때 도달 가능한 최대 위치 갱신
-            farthest = max(farthest, idx + nums[idx])
+        while (start < len(nums)-1):
+            if start + nums[start] >= len(nums)-1:
+                return result + 1
+            
+            n = nums[start]
 
-            # 현재 점프 횟수로 도달 가능한 모든 위치를 탐색했다면
-            if end == idx:
-                cnt += 1
-                end = farthest
+            idx = 0
+            f = farthest
+            for i in range(1, n+1):
+                position = start + i
+                reach = position + nums[position]
+
+                if reach > farthest:
+                    farthest = reach
+                    idx = position
+
+            if f != farthest:
+                start = idx
+                result += 1
+            
         
-        return cnt
+        return result
