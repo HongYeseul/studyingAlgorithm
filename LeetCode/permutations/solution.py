@@ -1,20 +1,23 @@
 class Solution:
     def permute(self, nums: list[int]) -> list[list[int]]:
+        visited = [False] * len(nums)
         result = []
-        size = len(nums)
 
-        def recursive(selected: list[int]):
-            if len(selected) == size:
-                result.append(selected.copy())
+        def func(idx: int, arr: list[int]):
+            # return 조건
+            if len(arr) == len(nums):
+                result.append(arr.copy())
                 return
+
+            # 다음 노드
+            for i in range(0, len(nums)):
+                if visited[i]:
+                    continue
+                
+                visited[i] = True
+                func(i, arr + [nums[i]])
             
-            for x in nums:
-                if x not in selected:
-                    selected.append(x)
-                    recursive(selected)
-                    selected.remove(x)
+                visited[i] = False
         
-        for x in nums:
-            recursive([x])
-        
+        func(0, [])
         return result
