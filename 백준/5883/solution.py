@@ -18,12 +18,9 @@ for x in s:
             continue
         if before == arr[i]:
             length += 1
-            result = max(length, result)
         else:
             before = arr[i]
             length = 1
+        result = max(length, result)
 
-if result == 0:
-    print(1)
-else:
-    print(result)
+print(result)
